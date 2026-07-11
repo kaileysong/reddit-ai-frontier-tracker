@@ -1,17 +1,22 @@
-# Reddit Local Model Tracker
+# Reddit AI Frontier Tracker
 
-A small, personal, non-commercial, read-only tool for following local AI model
-deployment discussions on Reddit. It retrieves recent public submissions,
-classifies deployment topics, and produces Markdown and JSON reports that link
-back to the original Reddit threads.
+A small, personal, non-commercial, read-only tool for following AI research,
+models, agents, generative media, hardware, and deployment discussions on
+Reddit. It retrieves recent public submissions, classifies frontier topics, and
+produces Markdown and JSON reports that link back to the original threads.
 
 The initial community list is:
 
+- `r/MachineLearning`
 - `r/LocalLLaMA`
-- `r/LocalLLM`
+- `r/artificial`
+- `r/singularity`
+- `r/OpenAI`
+- `r/ClaudeAI`
+- `r/StableDiffusion`
+- `r/comfyui`
 - `r/Ollama`
 - `r/LocalAI`
-- `r/oobabooga`
 
 ## Scope and data handling
 
@@ -35,7 +40,7 @@ copy `.env.example` to `.env` or set these environment variables directly:
 ```text
 REDDIT_CLIENT_ID=...
 REDDIT_CLIENT_SECRET=...
-REDDIT_USER_AGENT=windows:reddit-local-model-tracker:v0.1.0 (by /u/your_username)
+REDDIT_USER_AGENT=windows:reddit-ai-frontier-tracker:v0.1.0 (by /u/your_username)
 ```
 
 Install in a virtual environment:
@@ -50,15 +55,15 @@ PowerShell example:
 ```powershell
 $env:REDDIT_CLIENT_ID = "your-client-id"
 $env:REDDIT_CLIENT_SECRET = "your-client-secret"
-$env:REDDIT_USER_AGENT = "windows:reddit-local-model-tracker:v0.1.0 (by /u/your_username)"
-.venv\Scripts\local-model-tracker.exe --limit 50 --output output
+$env:REDDIT_USER_AGENT = "windows:reddit-ai-frontier-tracker:v0.1.0 (by /u/your_username)"
+.venv\Scripts\ai-frontier-tracker.exe --limit 50 --output output
 ```
 
 The command writes `output/latest.md`, `output/latest.json`, and a short-lived
 cache file. Override the community list with `--subreddits`, for example:
 
 ```powershell
-.venv\Scripts\local-model-tracker.exe --subreddits LocalLLaMA Ollama --limit 25
+.venv\Scripts\ai-frontier-tracker.exe --subreddits MachineLearning LocalLLaMA OpenAI --limit 25
 ```
 
 ## Development
@@ -67,4 +72,3 @@ cache file. Override the community list with `--subreddits`, for example:
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m pytest
 ```
-

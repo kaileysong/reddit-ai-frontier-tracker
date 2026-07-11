@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reddit-local-model-tracker"
+name = "reddit-ai-frontier-tracker"
 version = "0.1.0"
-description = "A personal read-only tracker for local AI model deployment discussions on Reddit."
+description = "A personal read-only tracker for AI frontier discussions on Reddit."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -16,11 +16,10 @@ dependencies = ["praw>=7.7,<8"]
 dev = ["pytest>=8,<9"]
 
 [project.scripts]
-local-model-tracker = "local_model_tracker.cli:main"
+ai-frontier-tracker = "local_model_tracker.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-

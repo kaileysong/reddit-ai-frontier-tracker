@@ -10,7 +10,9 @@ from .report import write_reports
 
 
 def parser() -> argparse.ArgumentParser:
-    command = argparse.ArgumentParser(description=__doc__)
+    command = argparse.ArgumentParser(
+        description="Track read-only AI frontier discussions across Reddit communities."
+    )
     command.add_argument("--subreddits", nargs="+", default=list(DEFAULT_SUBREDDITS))
     command.add_argument("--limit", type=int, default=50)
     command.add_argument("--output", type=Path, default=Path("output"))
@@ -31,4 +33,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

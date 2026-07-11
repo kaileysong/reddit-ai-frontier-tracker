@@ -52,6 +52,41 @@ TOPICS: dict[str, tuple[str, ...]] = {
         "throughput",
         "context",
     ),
+    "research": (
+        "paper",
+        "arxiv",
+        "research",
+        "benchmark",
+        "scaling law",
+        "reasoning",
+        "alignment",
+    ),
+    "agents and coding": (
+        "agent",
+        "tool use",
+        "mcp",
+        "coding model",
+        "code generation",
+        "computer use",
+    ),
+    "generative media": (
+        "diffusion",
+        "image generation",
+        "video generation",
+        "text-to-video",
+        "comfyui",
+        "flux",
+        "audio generation",
+    ),
+    "industry and policy": (
+        "funding",
+        "acquisition",
+        "regulation",
+        "policy",
+        "copyright",
+        "open source",
+        "open weights",
+    ),
 }
 
 
@@ -63,4 +98,3 @@ def classify(text: str) -> list[str]:
         if any(keyword.casefold() in normalized for keyword in keywords)
     ]
     return matches or ["other"]
-

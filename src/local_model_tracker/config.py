@@ -5,11 +5,16 @@ from dataclasses import dataclass
 
 
 DEFAULT_SUBREDDITS = (
+    "MachineLearning",
     "LocalLLaMA",
-    "LocalLLM",
+    "artificial",
+    "singularity",
+    "OpenAI",
+    "ClaudeAI",
+    "StableDiffusion",
+    "comfyui",
     "Ollama",
     "LocalAI",
-    "oobabooga",
 )
 
 
@@ -31,4 +36,3 @@ class RedditConfig:
             names = ", ".join(f"REDDIT_{name}" for name in missing)
             raise ValueError(f"Missing required environment variables: {names}")
         return cls(**values)
-
